@@ -48,6 +48,18 @@ yarn build
 yarn start
 ```
 
+Para verificar os tipos sem gerar o build:
+
+```bash
+yarn typecheck
+```
+
+### Variáveis de ambiente
+
+| Variável | Descrição |
+| --- | --- |
+| `GOOGLE_ANALYTICS_ID` | ID do Google Analytics (opcional). Sem ela, o script de analytics não é carregado. |
+
 ## Estrutura do projeto
 
 ```
