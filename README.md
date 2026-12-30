@@ -26,7 +26,7 @@ Disponível em: [cleyson.com.br](https://cleyson.com.br)
 
 ## Requisitos
 
-- Node.js 20.19+ (a CI usa a versão LTS mais recente)
+- Node.js 20.19+
 - Yarn 4 (habilite com `corepack enable`; a partir do Node.js 25, instale antes com `npm install -g corepack`)
 
 ## Como rodar localmente
