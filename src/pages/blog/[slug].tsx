@@ -31,7 +31,7 @@ export default function PostPage({ post }: PostPageProps) {
 
         {post.cover && (
           <div className={styles.cover}>
-            <Image src={post.cover} alt="" fill sizes="(max-width: 800px) 100vw, 720px" priority />
+            <Image src={post.cover} alt="" fill sizes="(max-width: 800px) 100vw, 720px" preload />
           </div>
         )}
 

@@ -1,11 +1,12 @@
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 
+const analyticsId = process.env.GOOGLE_ANALYTICS_ID;
+
 export default class MyDocument extends Document {
   render() {
     return (
       <Html lang="pt-BR">
         <Head>
-          <meta charSet="UTF-8" />
           <meta name="keywords" content="Android, Kotlin, Jetpack Compose, Desenvolvimento Android, Desenvolvimento mobile" />
           <meta name="author" content="Cleyson Diego" />
 
@@ -20,16 +21,20 @@ export default class MyDocument extends Document {
             `
           }} />
 
-          <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.GOOGLE_ANALYTICS_ID}`} />
-          <script dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
+          {analyticsId && (
+            <>
+              <script async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`} />
+              <script dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
 
-              gtag('config', '${process.env.GOOGLE_ANALYTICS_ID}');
-            `
-          }} />
+                  gtag('config', '${analyticsId}');
+                `
+              }} />
+            </>
+          )}
         </Head>
         <body>
           <Main />

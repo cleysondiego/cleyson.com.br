@@ -31,7 +31,7 @@ export default function Home({ posts, hasMorePosts }: HomeProps) {
           width={72}
           height={72}
           className={styles.photo}
-          priority
+          preload
         />
         <p>
           Oi, eu sou {profile.name}, {profile.role} na {profile.company}.
